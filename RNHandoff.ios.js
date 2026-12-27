@@ -1,28 +1,19 @@
-import { PureComponent } from 'react';
-import { NativeModules } from 'react-native'
+import React, { useEffect, useRef } from 'react';
+import NativeRNHandoff from './src/NativeRNHandoff';
 
-const { RNHandoff } = NativeModules;
+let nextId = 0;
 
-let id = 0;
+export default function Handoff({ type, title = '', userInfo, url = '' }) {
+  const id = useRef(null);
+  if (id.current === null) id.current = String(++nextId);
+  const userInfoJson = JSON.stringify(userInfo ?? {});
 
-export default class Handoff extends PureComponent {
-    id = -1;
+  useEffect(() => {
+    const activityId = id.current;
+    if (!type || (!url && userInfoJson === '{}')) return;
+    NativeRNHandoff.becomeCurrent(activityId, type, title, userInfoJson, url);
+    return () => NativeRNHandoff.invalidateActivity(activityId);
+  }, [type, title, userInfoJson, url]);
 
-    componentDidMount() {
-        const { type, title, userInfo, url } = this.props;
-
-        this.id = ++id;
-
-        RNHandoff.becomeCurrent(this.id, type, title, userInfo, url);
-    }
-
-    componentWillUnmount() {
-        if (this.id !== -1) {
-            RNHandoff.invalidate(this.id);
-        }
-    }
-
-    render() {
-        return null;
-    }
+  return null;
 }

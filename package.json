@@ -1,15 +1,30 @@
 {
   "name": "react-native-handoff",
-  "version": "0.0.3",
+  "version": "0.0.5",
   "license": "MIT",
-  "keywords": ["react-native", "handoff", "react-native-handoff"],
+  "keywords": [
+    "react-native",
+    "handoff",
+    "react-native-handoff"
+  ],
   "repository": {
     "type": "git",
-    "url": "https://github.com/IzaakSultan/react-native-handoff"
+    "url": "https://github.com/BlueWallet/react-native-handoff"
   },
   "main": "RNHandoff",
   "peerDependencies": {
     "react": "*",
-    "react-native": "*"    
+    "react-native": "*"
+  },
+  "types": "index.d.ts",
+  "codegenConfig": {
+    "name": "RNHandoffSpec",
+    "type": "modules",
+    "jsSrcsDir": "src",
+    "ios": {
+      "modulesProvider": {
+        "RNHandoff": "RNHandoff"
+      }
+    }
   }
 }

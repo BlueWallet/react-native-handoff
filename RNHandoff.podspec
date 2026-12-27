@@ -7,13 +7,13 @@ Pod::Spec.new do |s|
   s.version      = package['version']
   s.summary      = "React Native Handoff support for iOS"
 
-  s.homepage     = "https://github.com/IzaakSultan/react-native-handoff"
+  s.homepage     = "https://github.com/BlueWallet/react-native-handoff"
   s.author     = "IzaakSultan"
   s.license      = "MIT"
-  s.platform     = :ios, "9.0"
+  s.platform     = :ios, "15.1"
 
-  s.source       = { :git => "https://github.com/IzaakSultan/react-native-handoff.git", :tag => s.version.to_s }
-  s.source_files  = "ios/**/*.{h,m}"
+  s.source       = { :git => "https://github.com/BlueWallet/react-native-handoff.git", :tag => s.version.to_s }
+  s.source_files  = "ios/**/*.{h,m,mm}"
 
-  s.dependency 'React'
+  install_modules_dependencies(s)
 end

@@ -1,7 +1,3 @@
-import { PureComponent } from 'react'
-
-export default class Handoff extends PureComponent {
-  render() {
-    return null
-  }
+export default function Handoff() {
+  return null;
 }
