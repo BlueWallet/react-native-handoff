@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import NativeRNHandoff from './src/NativeRNHandoff';
 
 let nextId = 0;
@@ -6,7 +6,7 @@ let nextId = 0;
 export default function Handoff({ type, title = '', userInfo, url = '' }) {
   const id = useRef(null);
   if (id.current === null) id.current = String(++nextId);
-  const userInfoJson = JSON.stringify(userInfo ?? {});
+  const userInfoJson = useMemo(() => JSON.stringify(userInfo ?? {}), [userInfo]);
 
   useEffect(() => {
     const activityId = id.current;
